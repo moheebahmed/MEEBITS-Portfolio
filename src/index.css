@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 40% 8%;
+    --foreground: 230 30% 90%;
+
+    --card: 230 35% 12%;
+    --card-foreground: 230 30% 90%;
+
+    --popover: 230 35% 12%;
+    --popover-foreground: 230 30% 90%;
+
+    --primary: 240 70% 65%;
+    --primary-foreground: 230 40% 8%;
+
+    --secondary: 230 30% 18%;
+    --secondary-foreground: 230 30% 90%;
+
+    --muted: 230 25% 16%;
+    --muted-foreground: 230 20% 55%;
+
+    --accent: 260 80% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 25% 20%;
+    --input: 230 25% 20%;
+    --ring: 240 70% 65%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 230 40% 6%;
+    --sidebar-foreground: 230 30% 90%;
+    --sidebar-primary: 240 70% 65%;
+    --sidebar-primary-foreground: 230 40% 8%;
+    --sidebar-accent: 230 30% 18%;
+    --sidebar-accent-foreground: 230 30% 90%;
+    --sidebar-border: 230 25% 20%;
+    --sidebar-ring: 240 70% 65%;
+
+    --navy-deep: 230 50% 5%;
+    --navy-dark: 230 40% 8%;
+    --navy-mid: 230 35% 15%;
+    --navy-light: 230 30% 25%;
+    --pixel-blue: 240 70% 65%;
+    --pixel-purple: 260 80% 70%;
+    --pixel-cyan: 190 80% 60%;
+    --pixel-green: 140 60% 50%;
+    --pixel-pink: 330 70% 60%;
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-pixel: 'Press Start 2P', cursive;
+  }
+
+  .dark {
+    --background: 230 50% 5%;
+    --foreground: 230 30% 90%;
+    --card: 230 40% 8%;
+    --card-foreground: 230 30% 90%;
+    --popover: 230 40% 8%;
+    --popover-foreground: 230 30% 90%;
+    --primary: 240 70% 65%;
+    --primary-foreground: 230 50% 5%;
+    --secondary: 230 30% 14%;
+    --secondary-foreground: 230 30% 90%;
+    --muted: 230 25% 12%;
+    --muted-foreground: 230 20% 50%;
+    --accent: 260 80% 70%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 230 25% 16%;
+    --input: 230 25% 16%;
+    --ring: 240 70% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-pixel {
+    font-family: var(--font-pixel);
+  }
+}
+
+/* Pixel grid pattern */
+.pixel-grid {
+  background-image:
+    linear-gradient(hsl(230 25% 20% / 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(230 25% 20% / 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--navy-deep));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--pixel-blue));
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--pixel-purple));
+}
+
+/* Selection color */
+::selection {
+  background: hsl(240, 70%, 65%);
+  color: white;
+}
+
+/* Pixelated image rendering for voxel aesthetic */
+.pixel-render {
+  image-rendering: pixelated;
+}
+
+/* Glowing text effect */
+.glow-text {
+  text-shadow: 0 0 20px hsl(240 70% 65% / 0.5), 0 0 40px hsl(260 80% 70% / 0.3);
+}
+
+/* Gradient border animation */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.gradient-border {
+  background: linear-gradient(90deg, hsl(var(--pixel-blue)), hsl(var(--pixel-purple)), hsl(var(--pixel-cyan)), hsl(var(--pixel-blue)));
+  background-size: 300% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Image loading optimization */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Smooth transitions for interactive elements */
+a, button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prevent horizontal overflow on all devices */
+* {
+  max-width: 100%;
+}
+
+/* Allow specific elements to exceed container */
+html, body, div, section, header, footer, main, article {
+  max-width: none;
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 640px) {
+  .font-pixel {
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Ensure touch targets are accessible on mobile */
+@media (max-width: 768px) {
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
